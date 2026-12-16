@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>JB PDF</title>
+<meta name="description" content="JB PDF: join, split, sort, turn, watermark and number PDF pages, and make PDFs from phone photos. On your own device; nothing is uploaded.">
+<meta name="theme-color" content="#7d5a00">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="JB PDF">
+<link rel="stylesheet" href="css/app.css">
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem('ps-theme');
+      if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+    } catch (e) {}
+  })();
+</script>
+<script defer src="lib/pdf-lib.min.js"></script>
+<script defer src="js/engine.js"></script>
+<script defer src="js/zip.js"></script>
+<script defer src="js/templates.js"></script>
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="#/">
+    <img src="icons/icon-192.png" alt="" width="30" height="30">
+    <span>JB PDF</span>
+  </a>
+  <div class="tools">
+    <button type="button" id="install-top" class="tool" hidden>Install</button>
+    <button type="button" id="theme" class="tool">Auto</button>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+  <p class="muted">Loading…</p>
+</main>
+<input type="file" id="add-file" accept=".pdf,application/pdf,image/jpeg,image/png,image/webp,image/heic,image/heif,.heic,.heif" multiple hidden>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<div id="busy" class="busy" hidden><div class="busy-box" role="status" aria-live="polite"><span class="spinner" aria-hidden="true"></span><span id="busy-text">Working…</span></div></div>
+<dialog id="viewer" class="viewer" aria-labelledby="viewer-title">
+  <div class="viewer-bar">
+    <strong id="viewer-title">Page</strong>
+    <div class="viewer-tools">
+      <button type="button" class="secondary small-btn" data-vact="prev" aria-label="Previous page">‹</button>
+      <button type="button" class="secondary small-btn" data-vact="next" aria-label="Next page">›</button>
+      <button type="button" class="secondary small-btn" data-vact="turn" aria-label="Turn right">⟳ Turn</button>
+      <button type="button" class="secondary small-btn" data-vact="delete">Remove</button>
+      <button type="button" class="primary small-btn" data-vact="close">Close</button>
+    </div>
+  </div>
+  <div class="viewer-body" id="viewer-body"></div>
+</dialog>
+<dialog id="ios-install" class="sheet" aria-labelledby="ios-install-title">
+  <h2 id="ios-install-title">Install on iPhone or iPad</h2>
+  <ol>
+    <li>Tap the <strong>Share</strong> button (the square with an arrow pointing up) in the browser bar.</li>
+    <li>Scroll down and tap <strong>Add to Home Screen</strong>.</li>
+    <li>Tap <strong>Add</strong>. JB PDF appears on your home screen and works offline.</li>
+  </ol>
+  <form method="dialog"><button class="primary" type="submit">OK</button></form>
+</dialog>
+<noscript><p class="notice-noscript">JB PDF needs JavaScript turned on.</p></noscript>
+</body>
+</html>
