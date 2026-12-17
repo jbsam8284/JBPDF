@@ -2,7 +2,7 @@
   "name": "JB PDF",
   "short_name": "JB PDF",
   "description": "Join, split, sort, turn, watermark and number PDF pages, and turn photos into PDFs, on your own device.",
-  "id": "./",
+  "id": "/JBPDF/",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
